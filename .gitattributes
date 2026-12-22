@@ -1,0 +1,14 @@
+# Normalize source files across platforms.
+*.css text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.lock text eol=lf
+*.in text eol=lf
+*.toml text eol=lf
+*.ps1 text eol=lf
+*.svg text eol=lf
+*.cs text eol=lf
+# Preserve upstream notice bytes, including intentional whitespace in the build summary.
+/licenses/FFmpeg-*.txt -text -eol
+/licenses/FFmpeg-README.txt whitespace=-trailing-space

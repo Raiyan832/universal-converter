@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #182534;
+  --quiet: #556376;
+  --line: #dce4e8;
+  --accent: #096858;
+  --tint: #e8f6f1;
+  --caption: #544297;
+  --screen: #8a4a0a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121b22;
+    --ink: #ebf1f4;
+    --quiet: #b2c0cc;
+    --line: #32404d;
+    --accent: #72dfc0;
+    --tint: #183e39;
+    --caption: #c5b4ff;
+    --screen: #ffc17f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 "Segoe UI", system-ui, sans-serif; }
+main { width: min(94%, 980px); margin: 0 auto; }
+header { padding: 48px 0 28px; }
+.kicker, aside b { font-weight: 650; text-transform: uppercase; font-size: .78rem; letter-spacing: .1em; color: var(--accent); }
+h1 { margin: 10px 0 12px; font-size: clamp(1.7rem, 5vw, 2.8rem); line-height: 1.15; }
+h1, section { overflow-wrap: anywhere; }
+p { margin: 5px 0; }
+.note, small { color: var(--quiet); font-size: .85rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+article { display: grid; grid-template-columns: 240px 1fr; gap: 20px; border-top: 1px solid var(--line); padding: 21px 0; scroll-margin-top: 14px; }
+article:target { background: var(--tint); box-shadow: 0 0 0 10px var(--tint); border-color: transparent; }
+aside { font: .8rem/1.8 "Cascadia Mono", Consolas, monospace; }
+aside b { display: block; font-family: "Segoe UI", system-ui, sans-serif; }
+aside a:first-child { color: var(--quiet); text-decoration: none; }
+aside a:hover { text-decoration: underline; }
+.jump { font: .84rem "Segoe UI", system-ui, sans-serif; }
+[data-track="screen"] b { color: var(--screen); }
+[data-track="captions"] b { color: var(--caption); }
+section { min-width: 0; }
+section div { white-space: pre-wrap; }
+strong { font-size: .95rem; }
+img { display: block; max-width: 100%; border-radius: 6px; margin-bottom: 14px; border: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; }
+@media (max-width: 740px) {
+  main { width: 90%; }
+  header { padding-top: 32px; }
+  article { grid-template-columns: 1fr; gap: 8px; }
+  aside { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+}
+@media print {
+  :root { color-scheme: light; --paper: white; --ink: black; --quiet: #303030; --line: #d0d0d0; --accent: #104e42; --screen: #753908; --caption: #403276; }
+  article { break-inside: avoid; padding: 12px 0; }
+  .jump, footer { display: none; }
+}
