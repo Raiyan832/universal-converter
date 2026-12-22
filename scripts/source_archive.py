@@ -24,6 +24,10 @@ FOLDERS = {"converter", "docs", "licenses", "packaging", "scripts", "tests"}
 FILES = {
     ".gitattributes",
     ".gitignore",
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "docs/queue.png",
     "pyproject.toml",
     "README.md",
     "THIRD_PARTY.md",

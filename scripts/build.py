@@ -268,7 +268,7 @@ def copy_sources(out):
     for name in ("converter", "docs", "licenses"):
         if (ROOT / name).exists():
             shutil.copytree(ROOT / name, out / name, ignore=ignore, dirs_exist_ok=True)
-    for name in ("README.md", "THIRD_PARTY.md", "requirements.lock"):
+    for name in ("README.md", "LICENSE", "CONTRIBUTING.md", "THIRD_PARTY.md", "requirements.lock"):
         if (ROOT / name).exists():
             copy(ROOT / name, out / name)
 

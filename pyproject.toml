@@ -1,6 +1,8 @@
 [project]
 name = "universal-converter"
 version = "1.0.0"
+readme = "README.md"
+license = "MIT"
 description = "Local desktop conversion, transcription, OCR and narration"
 requires-python = ">=3.12,<3.13"
 dynamic = ["dependencies"]

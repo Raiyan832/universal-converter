@@ -1,5 +1,8 @@
 # Normalize source files across platforms.
 *.css text eol=lf
+*.manifest text eol=lf
+*.png binary
+LICENSE text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf

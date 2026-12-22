@@ -28,6 +28,21 @@ Run PowerShell 7 in the portable folder and call `.\uconvert.exe`. In the projec
 - `--combine` submits a single operation with inputs in argument order. `--raw` requires a known byte layout, for example `--raw '{"format":"s16le","channels":2,"rate":48000}'`. Use only on headerless samples whose source parameters you know.
 - `models whisper base --verify` verifies local files. A model kind and name without `--verify` requests an installation from the pinned catalogue. This is a network operation unless the required files are already present. Staged files have to pass digest checks before publication. The UI allows removal of managed downloads. Bundled and shared files stay separate.
 
+## Build a single EXE
+
+Use a short project path on Windows x64 with 64-bit Python 3.12, PowerShell and the .NET Framework C# compiler. Start in the project root. The first command downloads pinned packages, tools and models, including a compiler for the archive reader. Allow several gigabytes for the downloads, temporary files and build outputs.
+
+```powershell
+.\scripts\build.ps1 -Download -Office -Voices -Archives -Zip
+.\.venv\Scripts\python -X utf8 scripts\standalone.py
+```
+
+The first command builds the portable folder and ZIP. The second checks the ZIP and its checksum, then embeds it in `dist\Windows-x64\Universal Converter.exe`. Each build needs an unused output location. For custom paths, pass `--archive` and `--output` to `standalone.py`. Only use an archive you built or verified yourself. A checksum alone cannot prove its origin.
+
+Double-click the EXE. A progress window appears while the launcher checks and unpacks the files into a versioned folder under `%LOCALAPPDATA%\UniversalConverter\Apps`. The full build needs about 3.4 GB of free space there in addition to the EXE. Later launches reuse the prepared files. To start over, close the app and rename that version folder before reopening the EXE. Settings and history are separate.
+
+The launcher runs as the current user. It supports `--cli` followed by the regular console arguments and `--verify` for a full file check. For interactive command-line work, use `uconvert.exe` in the portable folder. The default build is unsigned. Read the [third-party notices](../THIRD_PARTY.md) before redistributing a build.
+
 ## Source setup and build
 
 Use a short local checkout path on Windows x64. The development build uses a full 64-bit CPython 3.12 installation with venv and pip, PowerShell and the 64-bit .NET Framework C# compiler under `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`. This is a source-tree application. A wheel install on its own would omit the external engines, models and guide.
@@ -72,7 +87,7 @@ Run `python scripts/source_archive.py` from a clean Git checkout. It writes the 
 
 The runner creates an isolated profile under `build/qa` and records the source fingerprint before and after pytest. Reports, logs and JUnit XML stay in the ignored build folder. Use `--no-skips` on a fully provisioned machine. If a run was interrupted after writing complete XML, confirm the process has stopped and use `python scripts/qa.py --recover RUN_ID`. Recovery cannot reconstruct the original exit code.
 
-Fixtures are generated in temporary directories. Integration tests use installed native components. The desktop group uses real Qt controls on the Windows platform without requiring a user-visible window. Set `UCONVERT_CAPTURE=1` to keep test-window captures in `build/ui`. Do not use a personal folder as the test profile. Avoid commitment of captures, user files, runtime caches and downloaded models.
+Fixtures are generated in temporary directories. Integration tests use installed native components. The desktop group uses real Qt controls on the Windows platform without requiring a user-visible window. Set `UCONVERT_CAPTURE=1` to keep test-window captures in `build/ui`. Do not use a personal folder as the test profile. Keep captures, user files, runtime caches and downloaded models out of commits.
 
 ## Architecture and changes
 

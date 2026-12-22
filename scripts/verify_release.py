@@ -46,7 +46,7 @@ def check_inventory(root):
             }
 
         assert copied_files(ROOT / folder) == copied_files(root / folder), folder
-    for name in ("README.md", "THIRD_PARTY.md", "requirements.lock"):
+    for name in ("README.md", "LICENSE", "CONTRIBUTING.md", "THIRD_PARTY.md", "requirements.lock"):
         assert factory.sha(ROOT / name) == factory.sha(root / name), name
     packages = root / "runtime/Lib/site-packages"
     inventory = json.loads((root / "dependencies.json").read_text("utf-8"))
@@ -70,6 +70,8 @@ def check_inventory(root):
         notices.update(paths)
     for name in (
         "README.md",
+        "LICENSE",
+        "docs/queue.png",
         "THIRD_PARTY.md",
         "docs/USER_GUIDE.md",
         "docs/DEVELOPER.md",

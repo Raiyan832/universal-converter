@@ -17,6 +17,12 @@ RUNS = ROOT / "build" / "qa"
 RECORDS = RUNS / "summaries"
 REQUIRED = {
     "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "docs/queue.png",
+    "packaging/Standalone.cs",
+    "packaging/Standalone.manifest",
+    "scripts/standalone.py",
     "THIRD_PARTY.md",
     "converter/__main__.py",
     "docs/USER_GUIDE.md",
@@ -43,6 +49,11 @@ def fingerprint():
             "requirements.lock",
             "requirements-dev.lock",
             "pyproject.toml",
+            "LICENSE",
+            "README.md",
+            "CONTRIBUTING.md",
+            "THIRD_PARTY.md",
+            "docs/queue.png",
             "docs/USER_GUIDE.md",
         )
         if (ROOT / f).exists()

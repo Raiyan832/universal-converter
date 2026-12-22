@@ -1,6 +1,6 @@
 # Third-party software and data
 
-This private Windows build combines separately licensed components. Each component retains its own copyright and terms. No commercial Qt entitlement is claimed. No third-party service, publisher or model author endorses this application.
+The [MIT license](LICENSE) covers the original Universal Converter code and documentation. A Windows build combines separately licensed components. Each component retains its own copyright and terms. No commercial Qt entitlement is claimed. No third-party service, publisher or model author endorses this application.
 
 ## Find the records
 
@@ -46,4 +46,4 @@ PDFium, pypdfium2, pypdf, pdfplumber, pdfminer.six, ReportLab, Apache Arrow, the
 
 ## Before sharing a build
 
-This delivery is for use in the user's local workspace. No public distribution or legal clearance was performed. The source project includes the application code and build recipes. It does not include complete corresponding source for every third-party binary. Upstream links are provenance references. For a public or commercial release, obtain the exact corresponding sources, modifications, configuration, tools and dependency notices required for that distribution. Arrange compliant source access, preserve replacement and debugging rights, and review license compatibility, model and dataset terms, Microsoft and other runtime permissions and codec patent issues in the relevant jurisdictions. In particular, review the HEIF wheel, bundled multimedia libraries, accelerator runtimes and voice data. Substitute, rebuild or omit components whose terms cannot be satisfied. Optional user-installed software and downloaded models have their own terms.
+Building an EXE or a portable ZIP does not establish the right to redistribute its contents. The source project includes the application code and build recipes. It does not include complete corresponding source for every third-party binary. Upstream links are provenance references. For a public or commercial release, obtain the exact corresponding sources, modifications, configuration, tools and dependency notices required for that distribution. Arrange compliant source access, preserve replacement and debugging rights, and review license compatibility, model and dataset terms, Microsoft and other runtime permissions and codec patent issues in the relevant jurisdictions. In particular, review the HEIF wheel, bundled multimedia libraries, accelerator runtimes and voice data. Substitute, rebuild or omit components whose terms cannot be satisfied. Optional user-installed software and downloaded models have their own terms.

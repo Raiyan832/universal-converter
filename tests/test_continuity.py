@@ -66,6 +66,8 @@ def test_changed_source_and_invalid_labels(storage, monkeypatch):
         "AGENTS.md",
         "tests/AGENTS.md",
         "docs/report.json",
+        "docs/other.png",
+        ".github/workflows/publish.yml",
         "converter/../private.py",
         "tests/data.exe",
         "models/model.json",
@@ -81,6 +83,15 @@ def test_source_export_rejects_unexpected_entries(name):
 
     with pytest.raises(ValueError):
         source.validate_name(name)
+
+
+def test_published_source_includes_license_and_standalone_build():
+    from scripts import source_archive
+
+    for name in ("LICENSE", "docs/queue.png", "packaging/Standalone.cs", "scripts/standalone.py"):
+        source_archive.validate_name(name)
+        assert name in source_info.REQUIRED
+        assert (source_info.ROOT / name).is_file()
 
 
 def test_portable_source_preserves_blob_bytes(tmp_path, monkeypatch):

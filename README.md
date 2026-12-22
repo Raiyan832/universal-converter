@@ -1,57 +1,35 @@
 # Universal Converter
 
-A Windows desktop application for converting local files, recognizing scanned pages, transcribing recordings and making narrated audio or slides. It shares its conversion engines and settings with a command-line client. You can process a mixed folder in one queue, choose an operation per file and check the resulting files before opening them.
+Convert files, transcribe recordings and make scanned pages searchable on your Windows PC. You can drop a mix of files into one queue and choose a different output for each.
 
-## Build from source
+![Universal Converter with six files queued, including a WAV recording going to MP3 and a CSV table going to Excel](docs/queue.png)
 
-See the [developer guide](docs/DEVELOPER.md) for Windows x64 setup with Python 3.12, dependency locks, tests and packaging. The source ZIP includes the code and reproducible test fixtures. Native tools, model weights and the portable application are separate downloads or build outputs.
+## Run from source
 
-## Run the portable application
-
-1. Use a trusted copy of the Windows x64 ZIP. Compare its SHA-256 digest with the accompanying checksum before extraction.
-2. Extract the **whole folder** to a short local path you control. Choose a path without a percent sign for maximum compatibility with native tools. The extracted app takes about 2.96 GB. Allow extra space for the ZIP, working files and exports. Video, OCR and long recordings can need several additional gigabytes.
-3. Open **Universal Converter.exe** inside the extracted folder. You can also drop files on the launcher. No system Python, separate Office installation or account is needed with the full build.
-4. Drop files onto **Convert**, select a row and choose an output by task or extension. Check the settings and destination. Select **Convert**. The default is a new `Converted` folder beside each original. Name collisions produce numbered files.
-5. Press **F1** for offline help. In **Engines & models**, check which codecs and packs are available on this computer. Optional model installation uses the network only when requested.
-
-The build targets a modern 64-bit Windows PC with .NET Framework 4.x, a CPU supported by the included native libraries and standard Windows fonts. Hardware acceleration depends on the GPU and driver. CPU conversion is available. The default build is unsigned. Verify where a copy came from before opening it. Checksums alone do not establish the publisher's identity.
-
-### Check a download in PowerShell
-
-Run in the folder containing the ZIP and its `.sha256` file. This checks for a mismatch. Windows Explorer can extract a matching archive.
+GitHub’s **Download ZIP** contains the source code. For the desktop app you’ll need Windows x64, 64-bit Python 3.12 and PowerShell. Extract the ZIP and open PowerShell in the folder containing `requirements.lock`.
 
 ```powershell
-$file = 'UniversalConverter-win64-1.0.0.zip'
-$expected = ((Get-Content -LiteralPath "$file.sha256" -Raw) -split '\s+')[0]
-if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install --only-binary=:all: --require-hashes -r requirements.lock
+.\.venv\Scripts\python -m converter gui
 ```
 
-## Choose the operation that fits the file
+Try a JPEG first. Select **Add files**, choose PNG as the output and click **Convert**. By default the result goes into a `Converted` folder beside the original. Press **F1** for offline help.
 
-| I need to… | Start with |
-| --- | --- |
-| Keep page appearance | Office PDF, Office page images, or a PDF page operation |
-| Edit paragraphs | Document reflow, or OCR if a scan has no selectable text |
-| Keep worksheet formulas | Office export or the preserve-sheets operation. A CSV stores one table of values |
-| Keep an original audio stream | Remux if supported, or copy compatible audio during a video conversion |
-| Review speech against slides | Lecture to editable JSON, then Transcripts or an HTML timeline |
-| Create an audiobook | Narrate to M4B with chapter markers |
-| Repeat a conversion | Saved presets, History, or the command line |
+For audio and video, run `.\.venv\Scripts\python scripts\prepare_tools.py --download` and restart the app. **Engines & models** shows which features are available. Conversions run locally. Setup and extra model downloads need an internet connection.
 
-Recognition may mishear words or misread numbers. Page layout, macros, annotations, colors, data types and metadata can change. Use the operation notes and review valuable outputs. Keep originals. A validated export passed its structural checks, which cannot guarantee perfect fidelity.
+## Build a Windows EXE
 
-## Local data and maintenance
+The [build guide](docs/DEVELOPER.md#build-a-single-exe) covers the full package with FFmpeg, LibreOffice, OCR and speech models. The EXE unpacks its files on first launch and reuses them on later runs.
 
-The app processes files locally. It stores settings and optional job history, including file paths, under `%LOCALAPPDATA%\UniversalConverter` by default. Previews are local. You can disable history and clear recorded jobs separately. Recognition hints and pronunciation dictionaries are excluded from saved job specifications. Exported transcripts, images and metadata can contain private material. Review before sharing.
+## Documentation
 
-Use a trusted local destination. Conversion workers and resource limits reduce the impact of damaged or hostile data, but workers still run as your Windows user. Do not run the converter as administrator. Keep native libraries current and isolate high-risk files in a separate environment. The app does not unlock protected content.
+- [User guide](docs/USER_GUIDE.md) · settings, batch jobs and troubleshooting
+- [Formats](docs/FORMATS.md) · supported directions and limits
+- [Developer guide](docs/DEVELOPER.md) · command line, packaging and tests
+- [Architecture](docs/ENGINEERING_REPORT.md) · how the app chooses engines and checks results
+- [Contributing](CONTRIBUTING.md) · bugs and patches
 
-To update, close the app and extract a new trusted build into a fresh folder. To remove the app, close it and remove its folder after moving out any exports. The **Data folder** button in Preferences locates settings and managed models. Keep that folder if you want to reuse them. Shared caches and separately installed tools have their own lifecycle.
+## License
 
-## More information
-
-- [User guide](docs/USER_GUIDE.md) covers the desktop and troubleshooting.
-- [Format guide](docs/FORMATS.md) explains conversions, dependencies and tested examples.
-- [Developer guide](docs/DEVELOPER.md) covers command-line use, setup, tests and packaging.
-- [Engineering report](docs/ENGINEERING_REPORT.md) explains engine selection, verification and known limitations.
-- [Third-party notices](THIRD_PARTY.md) identifies components and the bundled license files.
+The original code and documentation are available under the [MIT License](LICENSE). External tools, libraries and models have [their own licenses](THIRD_PARTY.md).

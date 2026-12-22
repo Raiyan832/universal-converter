@@ -2,7 +2,7 @@
 
 ## First conversion
 
-1. Launch **Universal Converter.exe** in the extracted application folder. Keep the runtime, models, tools and other folders with it.
+1. Open **Universal Converter.exe**. A single-file build unpacks once under `%LOCALAPPDATA%\UniversalConverter\Apps`. For a portable ZIP, extract the entire folder and keep all the subfolders beside the launcher. If you have the source code, follow the [setup instructions](../README.md#run-from-source).
 2. Drop a local file or folder onto **Convert**. You can also select **Add files** or **Add folder**. The app reads the contents and looks for compatible operations.
 3. Select a row. Check the detected type and preview, then open the output picker. Search by extension or task. The same extension can mean different things. For example, a searchable PDF uses OCR, while an Office PDF uses the document's layout.
 4. Read the note under the destination. Use **Conversion settings** for quality, pages, language, streams or other options. Some operations need no configuration.
@@ -192,4 +192,4 @@ Start with one or two parallel conversions. The memory limit applies per Windows
 
 To update, close the app and extract a trusted newer build to a fresh directory. Keep the old folder until you check the new one. There is no background updater.
 
-To uninstall, close Universal Converter, keep any exports you need and remove the application folder. To remove settings, managed downloads and history too, first locate the data folder in **Preferences** and remove only that application's data after closing the app. Independently installed engines and shared model caches are separate.
+To uninstall, close Universal Converter and keep any exports you need. For a portable ZIP, remove the extracted folder. For a single-file build, remove the EXE and its version folder under `%LOCALAPPDATA%\UniversalConverter\Apps`. To remove settings, managed downloads and history too, first locate the data folder in **Preferences** and remove only that application's data after closing the app. Independently installed engines and shared model caches are separate.
